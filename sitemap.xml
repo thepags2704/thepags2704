@@ -1,11 +1,41 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://thepags2704.github.io/thepags2704/</loc>
   </url>
+
   <url>
     <loc>https://thepags2704.github.io/thepags2704/about.html</loc>
   </url>
+
   <url>
     <loc>https://thepags2704.github.io/thepags2704/privacy.html</loc>
   </url>
+
+  <url>
+    <loc>https://thepags2704.github.io/thepags2704/percentage-calculator.html</loc>
+  </url>
+
+  <url>
+    <loc>https://thepags2704.github.io/thepags2704/vat-calculator.html</loc>
+  </url>
+
+  <url>
+    <loc>https://thepags2704.github.io/thepags2704/discount-calculator.html</loc>
+  </url>
+
+  <url>
+    <loc>https://thepags2704.github.io/thepags2704/tip-calculator.html</loc>
+  </url>
+
+  <url>
+    <loc>https://thepags2704.github.io/thepags2704/loan-calculator.html</loc>
+  </url>
+
+  <url>
+    <loc>https://thepags2704.github.io/thepags2704/unit-converter.html</loc>
+  </url>
+
 </urlset>
