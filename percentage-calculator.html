@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate percentages easily with our free percentage calculator. Find percentages, percentage increases and decreases with simple examples.">
+  <title>Percentage Calculator – Free Online Tool | ThePags2704</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+      line-height: 1.7;
+    }
+    header, footer {
+      background: white;
+      padding: 18px 6%;
+      border-bottom: 1px solid #e7eaf0;
+    }
+    header a {
+      color: #4169e1;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 25px;
+    }
+    section {
+      background: white;
+      padding: 25px;
+      margin-bottom: 22px;
+      border-radius: 12px;
+    }
+    h1, h2 { color: #172033; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin: 8px 0 15px;
+      border: 1px solid #ccd3df;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    button {
+      background: #4169e1;
+      color: white;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #result {
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    footer {
+      text-align: center;
+      color: #667085;
+      border-top: 1px solid #e7eaf0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="./">ThePags2704 – Home</a>
+</header>
+
+<main>
+  <section>
+    <h1>Percentage Calculator</h1>
+    <p>Calculate percentages quickly and easily using our free online percentage calculator.</p>
+
+    <h2>What is X% of Y?</h2>
+
+    <label for="percentage">Percentage (%)</label>
+    <input type="number" id="percentage" placeholder="Example: 20">
+
+    <label for="number">Number</label>
+    <input type="number" id="number" placeholder="Example: 150">
+
+    <button onclick="calculatePercentage()">Calculate</button>
+
+    <p id="result" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>How to Calculate a Percentage</h2>
+    <p>To calculate a percentage of a number, multiply the number by the percentage and divide the result by 100.</p>
+    <p><strong>Formula:</strong> (Percentage × Number) ÷ 100</p>
+
+    <h2>Example</h2>
+    <p>What is 20% of 150?</p>
+    <p>(20 × 150) ÷ 100 = 30</p>
+    <p>Therefore, 20% of 150 is 30.</p>
+  </section>
+
+  <section>
+    <h2>Where Are Percentages Used?</h2>
+    <p>Percentages are commonly used when calculating shopping discounts, taxes, price increases, exam results, financial figures and everyday expenses.</p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>How do I calculate 10% of a number?</h3>
+    <p>Multiply the number by 10 and divide by 100. For example, 10% of 200 is 20.</p>
+
+    <h3>How do I calculate what percentage one number is of another?</h3>
+    <p>Divide the first number by the second number and multiply by 100.</p>
+
+    <h3>Is this percentage calculator free?</h3>
+    <p>Yes. ThePags2704 percentage calculator is free to use.</p>
+  </section>
+</main>
+
+<footer>
+  © 2026 ThePags2704. All rights reserved.
+</footer>
+
+<script>
+function calculatePercentage() {
+  const percentage = parseFloat(document.getElementById("percentage").value);
+  const number = parseFloat(document.getElementById("number").value);
+  const result = document.getElementById("result");
+
+  if (!Number.isFinite(percentage) || !Number.isFinite(number)) {
+    result.textContent = "Please enter valid numbers in both fields.";
+    return;
+  }
+
+  const answer = (percentage * number) / 100;
+  result.textContent = percentage + "% of " + number + " = " + answer;
+}
+</script>
+
+</body>
+</html>
