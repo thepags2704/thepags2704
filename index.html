@@ -6,66 +6,314 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Use free online calculators for percentages, VAT, discounts, tips and loan payments. Convert length, weight and temperature units easily with ThePags2704.">
 <title>Free Online Calculators & Unit Converter | ThePags2704</title>
+
 <style>
-:root{--ink:#172033;--muted:#667085;--blue:#4169e1;--bg:#f5f7fb;--line:#e7eaf0}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:#fff;border-bottom:1px solid var(--line);padding:19px 6%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
-.logo span{color:var(--blue)}
-nav{display:flex;gap:22px;align-items:center}
-nav a{color:var(--muted);text-decoration:none;font-size:14px}
-button{cursor:pointer}
-.lang{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 12px}
-.hero{background:#111c33;color:white;text-align:center;padding:76px 20px 82px}
-.hero h1{font-size:clamp(34px,6vw,55px);margin:0 0 16px;letter-spacing:-2px}
-.hero p{color:#c4cce0;font-size:17px;margin:0}
-main{max-width:1100px;margin:55px auto;padding:0 20px}
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:29px;margin:0 0 10px}
-.section-title p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.card{background:white;border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:0 5px 20px #17203308}
-.card h3{margin:0 0 8px;font-size:19px}
-.card p{color:var(--muted);font-size:13px;margin:0 0 20px;line-height:1.5}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid #dce1ea;border-radius:8px;font-size:15px;background:#fff;color:var(--ink)}
-.action{width:100%;border:0;border-radius:8px;background:var(--blue);color:white;padding:12px;font-weight:700;margin-top:16px}
-.action:hover{background:#3155c5}
-.result{margin-top:14px;padding:13px;background:#eef3ff;border-radius:8px;color:#2349a5;font-weight:700;min-height:44px}
-footer{text-align:center;padding:35px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);background:#fff;margin-top:60px}
-@media(max-width:600px){header{padding:16px 5%}nav{gap:10px}nav a{display:none}.hero{padding:60px 18px}}
+:root {
+  --ink: #172033;
+  --muted: #667085;
+  --blue: #4169e1;
+  --bg: #f5f7fb;
+  --line: #e7eaf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 19px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover,
+footer a:hover {
+  color: var(--blue);
+}
+
+button {
+  cursor: pointer;
+}
+
+.lang {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.hero {
+  background: #111c33;
+  color: white;
+  text-align: center;
+  padding: 76px 20px 82px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 55px);
+  margin: 0 0 16px;
+  letter-spacing: -2px;
+}
+
+.hero p {
+  color: #c4cce0;
+  font-size: 17px;
+  margin: 0;
+}
+
+main {
+  max-width: 1100px;
+  margin: 55px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  font-size: 29px;
+  margin: 0 0 10px;
+}
+
+.section-title p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 5px 20px #17203308;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce1ea;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.action {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  padding: 12px;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.action:hover {
+  background: #3155c5;
+}
+
+.result {
+  margin-top: 14px;
+  padding: 13px;
+  background: #eef3ff;
+  border-radius: 8px;
+  color: #2349a5;
+  font-weight: 700;
+  min-height: 44px;
+}
+
+.content-section {
+  margin-top: 65px;
+  line-height: 1.7;
+}
+
+.content-section h2 {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.content-section h3 {
+  margin-top: 28px;
+}
+
+.content-section p {
+  color: var(--muted);
+}
+
+.content-section a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.content-section a:hover {
+  text-decoration: underline;
+}
+
+#about {
+  text-align: center;
+  margin: 65px auto 0;
+  max-width: 650px;
+}
+
+#about p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  margin-top: 60px;
+}
+
+footer p {
+  margin: 10px 0;
+}
+
+footer a {
+  color: var(--blue);
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 16px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 60px 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="logo">ThePags<span>2704</span></div>
+
   <nav>
     <a href="#calculators" data-en="Calculators" data-ro="Calculatoare">Calculators</a>
     <a href="#about" data-en="About" data-ro="Despre noi">About</a>
+    <a href="./contact.html" data-en="Contact" data-ro="Contact">Contact</a>
     <button class="lang" onclick="toggleLanguage()">RO / EN</button>
   </nav>
 </header>
 
 <section class="hero">
-  <h1 data-en="Smart tools. Simple answers." data-ro="Instrumente inteligente. Răspunsuri simple.">Smart tools. Simple answers.</h1>
-  <p data-en="Free online calculators to make everyday decisions easier." data-ro="Calculatoare online gratuite pentru decizii mai simple în fiecare zi.">Free online calculators to make everyday decisions easier.</p>
+  <h1 data-en="Smart tools. Simple answers." data-ro="Instrumente inteligente. Răspunsuri simple.">
+    Smart tools. Simple answers.
+  </h1>
+
+  <p data-en="Free online calculators to make everyday decisions easier." data-ro="Calculatoare online gratuite pentru decizii mai simple în fiecare zi.">
+    Free online calculators to make everyday decisions easier.
+  </p>
 </section>
 
 <main id="calculators">
+
   <div class="section-title">
-    <h2 data-en="Explore our calculators" data-ro="Descoperă calculatoarele noastre">Explore our calculators</h2>
-    <p data-en="Choose a tool and get your answer in seconds." data-ro="Alege un instrument și obține rezultatul în câteva secunde.">Choose a tool and get your answer in seconds.</p>
+    <h2 data-en="Explore our calculators" data-ro="Descoperă calculatoarele noastre">
+      Explore our calculators
+    </h2>
+
+    <p data-en="Choose a tool and get your answer in seconds." data-ro="Alege un instrument și obține rezultatul în câteva secunde.">
+      Choose a tool and get your answer in seconds.
+    </p>
   </div>
 
   <div class="grid">
+
     <section class="card">
       <h3 data-en="Percentage Calculator" data-ro="Calculator procentual">Percentage Calculator</h3>
       <p data-en="Calculate a percentage of any number." data-ro="Calculează un procent din orice număr.">Calculate a percentage of any number.</p>
+
       <label data-en="Percentage (%)" data-ro="Procent (%)">Percentage (%)</label>
       <input id="pct" type="number" placeholder="e.g. 20">
+
       <label data-en="Number" data-ro="Număr">Number</label>
       <input id="pnum" type="number" placeholder="e.g. 150">
+
       <button class="action" onclick="percentage()" data-en="Calculate" data-ro="Calculează">Calculate</button>
       <div class="result" id="r1" aria-live="polite">Result</div>
     </section>
@@ -73,10 +321,13 @@ footer{text-align:center;padding:35px 20px;color:var(--muted);font-size:13px;bor
     <section class="card">
       <h3 data-en="VAT Calculator" data-ro="Calculator TVA">VAT Calculator</h3>
       <p data-en="Add or remove VAT from a price." data-ro="Adaugă sau elimină TVA dintr-un preț.">Add or remove VAT from a price.</p>
+
       <label data-en="Price" data-ro="Preț">Price</label>
       <input id="vatprice" type="number" placeholder="100">
+
       <label data-en="VAT rate (%)" data-ro="Cotă TVA (%)">VAT rate (%)</label>
       <input id="vatrate" type="number" value="21">
+
       <button class="action" onclick="vat()" data-en="Calculate" data-ro="Calculează">Calculate</button>
       <div class="result" id="r2" aria-live="polite">Result</div>
     </section>
@@ -84,10 +335,13 @@ footer{text-align:center;padding:35px 20px;color:var(--muted);font-size:13px;bor
     <section class="card">
       <h3 data-en="Discount Calculator" data-ro="Calculator reduceri">Discount Calculator</h3>
       <p data-en="Find the final price after a discount." data-ro="Află prețul final după aplicarea reducerii.">Find the final price after a discount.</p>
+
       <label data-en="Original price" data-ro="Preț inițial">Original price</label>
       <input id="price" type="number" placeholder="100">
+
       <label data-en="Discount (%)" data-ro="Reducere (%)">Discount (%)</label>
       <input id="discount" type="number" placeholder="20">
+
       <button class="action" onclick="discountCalc()" data-en="Calculate" data-ro="Calculează">Calculate</button>
       <div class="result" id="r3" aria-live="polite">Result</div>
     </section>
@@ -95,10 +349,13 @@ footer{text-align:center;padding:35px 20px;color:var(--muted);font-size:13px;bor
     <section class="card">
       <h3 data-en="Tip Calculator" data-ro="Calculator bacșiș">Tip Calculator</h3>
       <p data-en="Calculate your tip and total bill." data-ro="Calculează bacșișul și nota totală.">Calculate your tip and total bill.</p>
+
       <label data-en="Bill amount" data-ro="Valoarea notei">Bill amount</label>
       <input id="bill" type="number" placeholder="50">
+
       <label data-en="Tip (%)" data-ro="Bacșiș (%)">Tip (%)</label>
       <input id="tip" type="number" value="10">
+
       <button class="action" onclick="tipCalc()" data-en="Calculate" data-ro="Calculează">Calculate</button>
       <div class="result" id="r4" aria-live="polite">Result</div>
     </section>
@@ -106,12 +363,16 @@ footer{text-align:center;padding:35px 20px;color:var(--muted);font-size:13px;bor
     <section class="card">
       <h3 data-en="Loan Payment Calculator" data-ro="Calculator rată credit">Loan Payment Calculator</h3>
       <p data-en="Estimate your monthly loan payment." data-ro="Estimează rata lunară a creditului.">Estimate your monthly loan payment.</p>
+
       <label data-en="Loan amount" data-ro="Suma împrumutată">Loan amount</label>
       <input id="loan" type="number" placeholder="10000">
+
       <label data-en="Annual interest rate (%)" data-ro="Dobândă anuală (%)">Annual interest rate (%)</label>
       <input id="interest" type="number" value="5" step="0.1">
+
       <label data-en="Duration (years)" data-ro="Durata (ani)">Duration (years)</label>
       <input id="years" type="number" value="5">
+
       <button class="action" onclick="loanCalc()" data-en="Calculate" data-ro="Calculează">Calculate</button>
       <div class="result" id="r5" aria-live="polite">Result</div>
     </section>
@@ -119,199 +380,341 @@ footer{text-align:center;padding:35px 20px;color:var(--muted);font-size:13px;bor
     <section class="card">
       <h3 data-en="Unit Converter" data-ro="Convertor unități">Unit Converter</h3>
       <p data-en="Convert length, weight and temperature." data-ro="Convertește lungime, greutate și temperatură.">Convert length, weight and temperature.</p>
+
       <label data-en="Category" data-ro="Categorie">Category</label>
       <select id="category" onchange="updateUnits()">
         <option value="length">Length / Lungime</option>
         <option value="weight">Weight / Greutate</option>
         <option value="temp">Temperature / Temperatură</option>
       </select>
+
       <label data-en="Value" data-ro="Valoare">Value</label>
       <input id="unitvalue" type="number" placeholder="Enter value">
+
       <label data-en="From" data-ro="Din">From</label>
       <select id="from"></select>
+
       <label data-en="To" data-ro="În">To</label>
       <select id="to"></select>
+
       <button class="action" onclick="convert()" data-en="Convert" data-ro="Convertește">Convert</button>
       <div class="result" id="r6" aria-live="polite">Result</div>
     </section>
+
   </div>
-<section id="tools-guide" class="content-section">
-  
-<h2>Free Online Calculators and Conversion Tools</h2>
-<p>
-  ThePags2704 offers simple and free online tools to help
-  you solve everyday calculations quickly. Whether you need
-  to calculate percentages, discounts, VAT, tips, loan
-  payments or convert units, our tools make the process easy.
-</p>
 
-<article>
-  <h3>1. Percentage Calculator</h3>
-  <p>
-    Calculate percentages quickly and easily. Find out what
-    percentage one number represents of another, or calculate
-    a percentage of any value. Useful for school, shopping,
-    budgeting and everyday financial calculations.
-  </p>
-  <p><strong>Example:</strong> 20% of 150 is 30.</p>
-  <p><a href="percentage-calculator.html">Open Percentage Calculator →</a></p>
-</article>
+  <section id="tools-guide" class="content-section">
 
-<article>
-  <h3>2. VAT Calculator</h3>
-  <p>
-    Calculate VAT (Value Added Tax) on a product or service.
-    Add VAT to a net price or remove VAT from a gross price
-    to understand the difference between net and total costs.
-  </p>
-  <p><strong>Example:</strong> A net price of 100 with 19% VAT
-    results in a total price of 119.</p>
-  <p><a href="vat-calculator.html">Open VAT Calculator →</a></p>
-</article>
+    <h2>Free Online Calculators and Conversion Tools</h2>
 
-<article>
-  <h3>3. Discount Calculator</h3>
-  <p>
-    Find out how much you save during a sale. Enter the
-    original price and discount percentage to calculate
-    the final price and the amount saved.
-  </p>
-  <p><strong>Example:</strong> A 20% discount on 100 means
-    you pay 80 and save 20.</p>
-  <p><a href="discount-calculator.html">Open Discount Calculator →</a></p>
-</article>
+    <p>
+      ThePags2704 offers simple and free online tools to help
+      you solve everyday calculations quickly. Whether you need
+      to calculate percentages, discounts, VAT, tips, loan
+      payments or convert units, our tools make the process easy.
+    </p>
 
-<article>
-  <h3>4. Tip Calculator</h3>
-  <p>
-    Calculate restaurant tips and split bills between
-    multiple people. Enter the bill amount and desired
-    tip percentage to see the total and individual share.
-  </p>
-  <p><strong>Example:</strong> A 10% tip on a 50 bill is 5.</p>
-  <p><a href="tip-calculator.html">Open Tip Calculator →</a></p>
-</article>
+    <article>
+      <h3>1. Percentage Calculator</h3>
+      <p>
+        Calculate percentages quickly and easily. Find out what
+        percentage one number represents of another, or calculate
+        a percentage of any value. Useful for school, shopping,
+        budgeting and everyday calculations.
+      </p>
+      <p><strong>Example:</strong> 20% of 150 is 30.</p>
+      <p><a href="percentage-calculator.html">Open Percentage Calculator</a></p>
+    </article>
 
-<article>
-  <h3>5. Loan Payment Calculator</h3>
-  <p>
-    Estimate monthly loan payments using the loan amount,
-    annual interest rate and repayment period. This tool
-    helps you understand the estimated cost of borrowing.
-    Actual payments may vary depending on lender fees,
-    loan terms and other charges.
-  </p>
-  <p><a href="loan-calculator.html">Open Loan Payment Calculator →</a></p>
-</article>
+    <article>
+      <h3>2. VAT Calculator</h3>
+      <p>
+        Calculate VAT (Value Added Tax) on a product or service.
+        Add VAT to a net price or remove VAT from a gross price
+        to understand the difference between net and total costs.
+      </p>
+      <p><strong>Example:</strong> A net price of 100 with 21% VAT results in a total price of 121.</p>
+      <p><a href="vat-calculator.html">Open VAT Calculator</a></p>
+    </article>
 
-<article>
-  <h3>6. Unit Converter</h3>
-  <p>
-    Convert common units of measurement, including length,
-    weight and temperature. Quickly switch between units
-    such as meters and kilometers, kilograms and grams,
-    or Celsius and Fahrenheit.
-  </p>
-  <p><a href="unit-converter.html">Open Unit Converter →</a></p>
-</article>
+    <article>
+      <h3>3. Discount Calculator</h3>
+      <p>
+        Find out how much you save during a sale. Enter the
+        original price and discount percentage to calculate
+        the final price and the amount saved.
+      </p>
+      <p><strong>Example:</strong> A 20% discount on 100 means you pay 80 and save 20.</p>
+      <p><a href="discount-calculator.html">Open Discount Calculator</a></p>
+    </article>
 
-<p>
-  All tools are designed to be easy to use on desktop
-  computers, tablets and mobile devices.
-</p>
-</section>
+    <article>
+      <h3>4. Tip Calculator</h3>
+      <p>
+        Calculate restaurant tips and the total bill.
+        Enter the bill amount and desired tip percentage
+        to see the tip amount and final total.
+      </p>
+      <p><strong>Example:</strong> A 10% tip on a 50 bill is 5.</p>
+      <p><a href="tip-calculator.html">Open Tip Calculator</a></p>
+    </article>
 
-</section>
-  <section id="about" style="text-align:center;margin:65px auto 0;max-width:650px">
-    <h2 data-en="About ThePags2704" data-ro="Despre ThePags2704">About ThePags2704</h2>
-    <p style="color:#667085;line-height:1.7" data-en="Our goal is to make useful online tools accessible to everyone. Simple, fast and free." data-ro="Scopul nostru este să oferim tuturor acces la instrumente online utile. Simple, rapide și gratuite.">Our goal is to make useful online tools accessible to everyone. Simple, fast and free.</p>
+    <article>
+      <h3>5. Loan Payment Calculator</h3>
+      <p>
+        Estimate monthly loan payments using the loan amount,
+        annual interest rate and repayment period. This tool
+        helps you understand the estimated cost of borrowing.
+        Actual payments may vary depending on lender fees,
+        loan terms and other charges.
+      </p>
+      <p><a href="loan-calculator.html">Open Loan Payment Calculator</a></p>
+    </article>
+
+    <article>
+      <h3>6. Unit Converter</h3>
+      <p>
+        Convert common units of measurement, including length,
+        weight and temperature. Quickly switch between units
+        such as meters and kilometers, kilograms and grams,
+        or Celsius and Fahrenheit.
+      </p>
+      <p><a href="unit-converter.html">Open Unit Converter</a></p>
+    </article>
+
+    <p>
+      All tools are designed to be easy to use on desktop
+      computers, tablets and mobile devices.
+    </p>
+
   </section>
+
+  <section id="about">
+    <h2 data-en="About ThePags2704" data-ro="Despre ThePags2704">About ThePags2704</h2>
+
+    <p data-en="Our goal is to make useful online tools accessible to everyone. Simple, fast and free." data-ro="Scopul nostru este să oferim tuturor acces la instrumente online utile. Simple, rapide și gratuite.">
+      Our goal is to make useful online tools accessible to everyone. Simple, fast and free.
+    </p>
+
+    <p>
+      <a href="./about.html">Learn more about us</a>
+    </p>
+  </section>
+
 </main>
 
 <footer>
-  © 2026 ThePags2704 · <span data-en="Smart tools. Simple answers." data-ro="Instrumente inteligente. Răspunsuri simple.">Smart tools. Simple answers.</span>
+  <p>© 2026 ThePags2704. All rights reserved.</p>
+
+  <p>
+    <span data-en="Smart tools. Simple answers." data-ro="Instrumente inteligente. Răspunsuri simple.">
+      Smart tools. Simple answers.
+    </span>
+  </p>
+
+  <p>
+    <a href="./">Home</a>
+    <a href="./about.html">About Us</a>
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./contact.html">Contact Us</a>
+  </p>
 </footer>
 
 <script>
 let lang = "en";
-function toggleLanguage(){
+
+function toggleLanguage() {
   lang = lang === "en" ? "ro" : "en";
   document.documentElement.lang = lang;
+
   document.querySelectorAll("[data-en]").forEach(el => {
     el.textContent = el.dataset[lang];
   });
 }
-function val(id){return Number(document.getElementById(id).value)}
-function fmt(n){return Number(n).toLocaleString(undefined,{maximumFractionDigits:2})}
-function show(id,text){document.getElementById(id).textContent=text}
-function percentage(){
-  const p=val("pct"),n=val("pnum");
-  if(!Number.isFinite(p)||!Number.isFinite(n)||document.getElementById("pct").value===""||document.getElementById("pnum").value==="")return show("r1","Enter both values.");
-  show("r1",fmt(p/100*n));
+
+function val(id) {
+  return Number(document.getElementById(id).value);
 }
-function vat(){
-  const p=val("vatprice"),r=val("vatrate");
-  if(document.getElementById("vatprice").value===""||document.getElementById("vatrate").value===""||p<0||r<0)return show("r2","Enter valid values.");
-  show("r2","With VAT: "+fmt(p*(1+r/100))+" | VAT: "+fmt(p*r/100));
-}
-function discountCalc(){
-  const p=val("price"),d=val("discount");
-  if(document.getElementById("price").value===""||document.getElementById("discount").value===""||p<0||d<0||d>100)return show("r3","Enter a discount between 0 and 100%.");
-  show("r3","Final price: "+fmt(p*(1-d/100))+" | Saved: "+fmt(p*d/100));
-}
-function tipCalc(){
-  const b=val("bill"),t=val("tip");
-  if(document.getElementById("bill").value===""||document.getElementById("tip").value===""||b<0||t<0)return show("r4","Enter valid values.");
-  show("r4","Tip: "+fmt(b*t/100)+" | Total: "+fmt(b*(1+t/100)));
-}
-function loanCalc(){
-  const p=val("loan"),r=val("interest")/1200,y=val("years");
-  if(document.getElementById("loan").value===""||document.getElementById("interest").value===""||document.getElementById("years").value===""||p<=0||r<0||y<=0)return show("r5","Enter valid loan details.");
-  const n=y*12,m=r===0?p/n:p*r/(1-Math.pow(1+r,-n));
-  show("r5","Monthly payment: "+fmt(m)+" | Total: "+fmt(m*n));
-}
-const units={
- length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048},
- weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.0283495},
- temp:{C:"C",F:"F",K:"K"}
-};
-function updateUnits(){
-  const c=document.getElementById("category").value;
-  const keys=Object.keys(units[c]);
-  ["from","to"].forEach((id,i)=>{
-    const s=document.getElementById(id);
-    s.innerHTML=keys.map(k=>`<option value="${k}">${k}</option>`).join("");
-    s.value=keys[Math.min(i,keys.length-1)];
+
+function fmt(n) {
+  return Number(n).toLocaleString(undefined, {
+    maximumFractionDigits: 2
   });
 }
-function convert(){
-  const c=document.getElementById("category").value,v=val("unitvalue");
-  const a=document.getElementById("from").value,b=document.getElementById("to").value;
-  if(document.getElementById("unitvalue").value==="")return show("r6","Enter a value.");
-  let result;
-  if(c==="temp"){
-    let x=v;
-    if(a==="F")x=(v-32)*5/9;
-    if(a==="K")x=v-273.15;
-    if(b==="F")result=x*9/5+32;
-    else if(b==="K")result=x+273.15;
-    else result=x;
-  }else result=v*units[c][a]/units[c][b];
-  show("r6",fmt(result)+" "+b);
+
+function show(id, text) {
+  document.getElementById(id).textContent = text;
 }
+
+function percentage() {
+  const p = val("pct");
+  const n = val("pnum");
+
+  if (
+    document.getElementById("pct").value === "" ||
+    document.getElementById("pnum").value === "" ||
+    !Number.isFinite(p) ||
+    !Number.isFinite(n)
+  ) {
+    return show("r1", "Enter both values.");
+  }
+
+  show("r1", fmt(p / 100 * n));
+}
+
+function vat() {
+  const p = val("vatprice");
+  const r = val("vatrate");
+
+  if (
+    document.getElementById("vatprice").value === "" ||
+    document.getElementById("vatrate").value === "" ||
+    !Number.isFinite(p) ||
+    !Number.isFinite(r) ||
+    p < 0 ||
+    r < 0
+  ) {
+    return show("r2", "Enter valid values.");
+  }
+
+  show("r2", "With VAT: " + fmt(p * (1 + r / 100)) + " | VAT: " + fmt(p * r / 100));
+}
+
+function discountCalc() {
+  const p = val("price");
+  const d = val("discount");
+
+  if (
+    document.getElementById("price").value === "" ||
+    document.getElementById("discount").value === "" ||
+    !Number.isFinite(p) ||
+    !Number.isFinite(d) ||
+    p < 0 ||
+    d < 0 ||
+    d > 100
+  ) {
+    return show("r3", "Enter a discount between 0 and 100%.");
+  }
+
+  show("r3", "Final price: " + fmt(p * (1 - d / 100)) + " | Saved: " + fmt(p * d / 100));
+}
+
+function tipCalc() {
+  const b = val("bill");
+  const t = val("tip");
+
+  if (
+    document.getElementById("bill").value === "" ||
+    document.getElementById("tip").value === "" ||
+    !Number.isFinite(b) ||
+    !Number.isFinite(t) ||
+    b < 0 ||
+    t < 0
+  ) {
+    return show("r4", "Enter valid values.");
+  }
+
+  show("r4", "Tip: " + fmt(b * t / 100) + " | Total: " + fmt(b * (1 + t / 100)));
+}
+
+function loanCalc() {
+  const p = val("loan");
+  const annualRate = val("interest");
+  const y = val("years");
+
+  if (
+    document.getElementById("loan").value === "" ||
+    document.getElementById("interest").value === "" ||
+    document.getElementById("years").value === "" ||
+    !Number.isFinite(p) ||
+    !Number.isFinite(annualRate) ||
+    !Number.isFinite(y) ||
+    p <= 0 ||
+    annualRate < 0 ||
+    y <= 0
+  ) {
+    return show("r5", "Enter valid loan details.");
+  }
+
+  const r = annualRate / 1200;
+  const n = y * 12;
+  const m = r === 0 ? p / n : p * r / (1 - Math.pow(1 + r, -n));
+
+  show("r5", "Monthly payment: " + fmt(m) + " | Total: " + fmt(m * n));
+}
+
+const units = {
+  length: {
+    m: 1,
+    km: 1000,
+    cm: 0.01,
+    mm: 0.001,
+    mi: 1609.344,
+    ft: 0.3048
+  },
+  weight: {
+    kg: 1,
+    g: 0.001,
+    mg: 0.000001,
+    lb: 0.45359237,
+    oz: 0.0283495
+  },
+  temp: {
+    C: "C",
+    F: "F",
+    K: "K"
+  }
+};
+
+function updateUnits() {
+  const c = document.getElementById("category").value;
+  const keys = Object.keys(units[c]);
+
+  ["from", "to"].forEach((id, i) => {
+    const s = document.getElementById(id);
+
+    s.innerHTML = keys.map(k =>
+      `<option value="${k}">${k}</option>`
+    ).join("");
+
+    s.value = keys[Math.min(i, keys.length - 1)];
+  });
+}
+
+function convert() {
+  const c = document.getElementById("category").value;
+  const v = val("unitvalue");
+  const a = document.getElementById("from").value;
+  const b = document.getElementById("to").value;
+
+  if (
+    document.getElementById("unitvalue").value === "" ||
+    !Number.isFinite(v)
+  ) {
+    return show("r6", "Enter a valid value.");
+  }
+
+  let result;
+
+  if (c === "temp") {
+    let x = v;
+
+    if (a === "F") x = (v - 32) * 5 / 9;
+    if (a === "K") x = v - 273.15;
+
+    if (b === "F") result = x * 9 / 5 + 32;
+    else if (b === "K") result = x + 273.15;
+    else result = x;
+
+  } else {
+    result = v * units[c][a] / units[c][b];
+  }
+
+  show("r6", fmt(result) + " " + b);
+}
+
 updateUnits();
 </script>
-
-<footer style="text-align:center;padding:30px 15px;margin-top:50px;background:#fff;border-top:1px solid #e7eaf0;color:#667085;font-size:14px;">
-  <p>
-    © 2026 ThePags2704. All rights reserved.
-  </p>
-  <p>
-    <a href="./" style="color:#4169e1;text-decoration:none;margin:0 10px;">Home</a>
-    <a href="./about.html" style="color:#4169e1;text-decoration:none;margin:0 10px;">About Us</a>
-    <a href="./privacy.html" style="color:#4169e1;text-decoration:none;margin:0 10px;">Privacy Policy</a>
-  </p>
-</footer>
 
 </body>
 </html>
