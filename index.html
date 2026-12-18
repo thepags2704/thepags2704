@@ -179,10 +179,39 @@ footer a{color:var(--blue);text-decoration:none}
       <option value="RON">RON lei</option>
       <option value="EUR">EUR €</option>
     </select>
+    <button class="secondary" id="logoutBtn" type="button" style="display:none">
+  Sign out
+</button>
   </div>
 </header>
 
-<main class="container">
+<section id="authSection" class="container">
+  <div class="panel" style="max-width:440px;margin:50px auto">
+    <h2 id="authTitle">Welcome to ThePags2704</h2>
+    <p id="authDescription">Sign in to access your personal financial dashboard.</p>
+
+    <form id="authForm">
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" required autocomplete="email">
+      </div>
+
+      <div class="field" style="margin-top:13px">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" required minlength="8" autocomplete="current-password">
+      </div>
+
+      <div class="form-actions">
+        <button class="primary" id="authSubmit" type="submit">Sign in</button>
+        <button class="secondary" id="toggleAuth" type="button">Create account</button>
+      </div>
+
+      <p id="authMessage" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<main class="container" style="display:none">
 
   <section class="welcome">
     <div>
@@ -406,7 +435,15 @@ footer a{color:var(--blue);text-decoration:none}
      <a href="./contact.html" data-i18n="contact">Contact</a></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  const SUPABASE_URL = "https://isgcecxfjqdhnakhcign.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xGgdjm2crVHpvgOr9S0aWQ_O0HpuI8K";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 const translations = {
 en:{
  welcome:"Your financial overview",
@@ -519,21 +556,176 @@ let ratesAvailable = false;
 const $ = id => document.getElementById(id);
 const t = key => translations[settings.language][key] || key;
 
-function loadData(){
- try{
-  const saved = JSON.parse(localStorage.getItem(KEY));
-  if(saved && Array.isArray(saved.transactions)){
-   data = {...data,...saved};
-  }
+
+let currentUser = null;
+
+async function loadData(){
+  if(!currentUser) return;
+try {
   const savedSettings = JSON.parse(localStorage.getItem(SETTINGS));
-  if(savedSettings) settings = {...settings,...savedSettings};
- }catch(e){console.warn("Local data could not be loaded.");}
+  if(savedSettings) settings = {...settings, ...savedSettings};
+} catch(e) {
+  console.warn("Settings could not be loaded.");
+}
+  const {data: row, error} = await sb
+    .from("user_finance_data")
+    .select("data")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if(error){
+    console.error("Could not load user data:", error);
+    throw error;
+  }
+
+  if(row && row.data){
+    data = {
+      ...data,
+      ...row.data
+    };
+  }
 }
 
-function saveData(){
- localStorage.setItem(KEY,JSON.stringify(data));
- localStorage.setItem(SETTINGS,JSON.stringify(settings));
+async function saveData(){
+  localStorage.setItem(SETTINGS, JSON.stringify(settings));
+
+  if(!currentUser) {
+  return true;
+  }
+
+  const {error} = await sb
+    .from("user_finance_data")
+    .upsert({
+      user_id: currentUser.id,
+      data: data,
+      updated_at: new Date().toISOString()
+    }, {
+      onConflict: "user_id"
+    });
+
+  if(error){
+    console.error("Could not save user data:", error);
+    alert(settings.language === "ro"
+      ? "Datele nu au putut fi salvate online. Încearcă din nou."
+      : "Could not save your data online. Please try again.");
+    throw error;
+  }
+
+  return true;
 }
+
+let authMode = "signin";
+
+function updateAuthLanguage(){
+  const ro = settings.language === "ro";
+
+  $("authTitle").textContent = ro
+    ? "Bine ai venit la ThePags2704"
+    : "Welcome to ThePags2704";
+
+  $("authDescription").textContent = ro
+    ? "Autentifică-te pentru a accesa situația ta financiară."
+    : "Sign in to access your personal financial dashboard.";
+
+  $("authSubmit").textContent = authMode === "signin"
+    ? (ro ? "Autentificare" : "Sign in")
+    : (ro ? "Creează cont" : "Create account");
+
+  $("toggleAuth").textContent = authMode === "signin"
+    ? (ro ? "Creează cont nou" : "Create account")
+    : (ro ? "Am deja un cont" : "I already have an account");
+}
+
+$("toggleAuth").addEventListener("click", () => {
+  authMode = authMode === "signin" ? "signup" : "signin";
+  $("authMessage").textContent = "";
+  updateAuthLanguage();
+});
+$("logoutBtn").addEventListener("click", async () => {
+  const { error } = await sb.auth.signOut();
+
+  if(error){
+    alert(error.message);
+  }
+});
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  $("authSubmit").disabled = true;
+  $("authMessage").textContent = "";
+
+  try {
+    let result;
+
+    if(authMode === "signup"){
+      result = await sb.auth.signUp({email, password});
+    } else {
+     result = await sb.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: "https://thepags2704.github.io/thepags2704/"
+  }
+});
+    }
+
+    if(result.error) throw result.error;
+
+    $("authMessage").textContent = authMode === "signup"
+      ? (settings.language === "ro"
+          ? "Cont creat. Verifică e-mailul pentru confirmare."
+          : "Account created. Check your email for confirmation.")
+      : (settings.language === "ro"
+          ? "Autentificare reușită."
+          : "Sign in successful.");
+
+  } catch(error) {
+    $("authMessage").textContent = error.message;
+  } finally {
+    $("authSubmit").disabled = false;
+  }
+});
+
+async function handleSession(session){
+  currentUser = session?.user || null;
+$("logoutBtn").style.display = currentUser ? "inline-flex" : "none";
+$("logoutBtn").textContent = settings.language === "ro" ? "Deconectare" : "Sign out";
+  if(currentUser){
+    data = {
+  transactions: [],
+  budget: {amount: 0, currency: settings.currency},
+  goal: {name: "", target: 0, saved: 0, currency: settings.currency}
+};
+    try {
+      await loadData();
+      $("authSection").style.display = "none";
+      document.querySelector("main.container").style.display = "block";
+      render();
+    } catch(error) {
+      $("authMessage").textContent =
+        "Could not load your account data. Please refresh the page.";
+      console.error(error);
+    }
+  } else {
+  data = {
+      transactions: [],
+      budget: {amount: 0, currency: settings.currency},
+      goal: {name: "", target: 0, saved: 0, currency: settings.currency}
+    };
+
+    $("authSection").style.display = "block";
+    document.querySelector("main.container").style.display = "none";
+  }
+
+  updateAuthLanguage();
+}
+
+sb.auth.onAuthStateChange((event, session) => {
+  Promise.resolve().then(() => handleSession(session));
+});
 
 function todayISO(){
  const d = new Date();
@@ -588,6 +780,14 @@ function setLanguage(){
  $("rateStatus").textContent=rateDate
   ?t("rateDate")+rateDate
   :t("rateLoading");
+   if(typeof updateAuthLanguage === "function"){
+  updateAuthLanguage();
+ }
+
+ if($("logoutBtn")){
+  $("logoutBtn").textContent=settings.language==="ro"
+   ?"Deconectare":"Sign out";
+ }
 }
 
 function monthTransactions(){
@@ -660,10 +860,10 @@ function renderTransactions(){
   del.type="button";
   del.textContent="×";
   del.setAttribute("aria-label",t("confirmDelete"));
-  del.onclick=()=>{
+  del.onclick=async()=>{
    if(confirm(t("confirmDelete"))){
     data.transactions=data.transactions.filter(a=>a.id!==x.id);
-    saveData();
+    await saveData();
     render();
    }
   };
@@ -767,7 +967,7 @@ function renderCategories(){
  });
 }
 
-$("transactionForm").addEventListener("submit",e=>{
+$("transactionForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
  const amount=Number($("amount").value);
@@ -787,22 +987,22 @@ $("transactionForm").addEventListener("submit",e=>{
   date:$("transactionDate").value
  });
 
- saveData();
- $("transactionForm").reset();
- $("transactionDate").value=todayISO();
- render();
+await saveData();
+$("transactionForm").reset();
+$("transactionDate").value=todayISO();
+render();
 });
 
-$("saveBudget").addEventListener("click",()=>{
+$("saveBudget").addEventListener("click",async()=>{
  const amount=Number($("budgetAmount").value);
  if(!Number.isFinite(amount)||amount<0){alert(t("invalid"));return;}
  data.budget={amount,currency:settings.currency};
- saveData();
+ await saveData();
  render();
  alert(t("saved"));
 });
 
-$("saveGoal").addEventListener("click",()=>{
+$("saveGoal").addEventListener("click",async ()=>{
  const target=Number($("goalAmount").value);
  const saved=Number($("goalSaved").value);
  const name=$("goalName").value.trim();
@@ -812,21 +1012,21 @@ $("saveGoal").addEventListener("click",()=>{
  }
 
  data.goal={name:name||t("goalDefault"),target,saved,currency:settings.currency};
- saveData();
- render();
- alert(t("saved"));
+ await saveData();
+render();
+alert(t("saved"));
 });
 
-$("language").addEventListener("change",()=>{
+$("language").addEventListener("change",async ()=>{
  settings.language=$("language").value;
- saveData();
- render();
+ await saveData();
+render();
 });
 
-$("currency").addEventListener("change",()=>{
+$("currency").addEventListener("change",async ()=>{
  settings.currency=$("currency").value;
- saveData();
- render();
+ await saveData();
+render();
 });
 
 $("exportBtn").addEventListener("click",()=>{
@@ -865,9 +1065,9 @@ $("importFile").addEventListener("change",async e=>{
 
   if(backup.settings)settings={...settings,...backup.settings};
 
-  saveData();
-  render();
-  alert(t("importSuccess"));
+  await saveData();
+render();
+alert(t("importSuccess"));
  }catch(err){
   alert(t("importError"));
  }
@@ -924,10 +1124,22 @@ async function loadOfficialRates(){
  render();
 }
 
-loadData();
-$("transactionDate").value=todayISO();
-$("year").textContent=new Date().getFullYear();
-render();
+$("transactionDate").value = todayISO();
+$("year").textContent = new Date().getFullYear();
+
+(async function initializeApp(){
+  try {
+    const { data: sessionData, error } = await sb.auth.getSession();
+    if(error) throw error;
+    await handleSession(sessionData.session);
+  } catch(error) {
+    console.error("Authentication initialization failed:", error);
+    $("authMessage").textContent = "Could not connect to authentication. Please refresh.";
+    $("authSection").style.display = "block";
+    document.querySelector("main.container").style.display = "none";
+  }
+})();
+
 loadOfficialRates();
 </script>
 
